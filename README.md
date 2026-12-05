@@ -17,6 +17,8 @@ from ragdocs.answer import answer
 r = Retriever(load_folder("docs_sample"))
 answer("When are refunds issued?", r, llm=my_llm_callable)  # llm: str -> str
 ```
+Markdown files are split by heading so chunks stay within one section.
+
 Without an `llm`, the top passage is returned. With one, the prompt restricts it to the sources and asks for [n] citations, and "I don't know" when nothing relevant is found.
 
 ## Measure retrieval
@@ -30,5 +32,4 @@ hit_rate(r, [("Is my data encrypted?", "security.md")], k=3)  # {'hit@3': 1.0, '
 
 ## Roadmap
 - Embedding retriever alongside TF-IDF, compare with the eval
-- Markdown heading-aware chunking
 - Answer-faithfulness check (does each claim map to a cited chunk)
