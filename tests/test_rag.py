@@ -49,3 +49,14 @@ class RagTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MarkdownChunkTests(unittest.TestCase):
+    def test_sections_do_not_mix(self):
+        from ragdocs.chunker import chunk_markdown
+        md = "# A\nalpha one two\n\n# B\nbeta three four\n"
+        ch = chunk_markdown("f.md", md)
+        self.assertEqual(len(ch), 2)
+        self.assertTrue(ch[0].text.startswith("A: "))
+        self.assertNotIn("beta", ch[0].text)
+        self.assertEqual([c.index for c in ch], [0, 1])
