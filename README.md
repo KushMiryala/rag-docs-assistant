@@ -30,6 +30,12 @@ hit_rate(r, [("Is my data encrypted?", "security.md")], k=3)  # {'hit@3': 1.0, '
 ## Tests
 `python -m unittest discover -s tests`
 
+## Retrievers
+TF-IDF is the default. `--retriever embedding` swaps in a dense retriever with the same interface, so the hit@k/MRR eval compares them head to head. Embeddings come from an offline deterministic hashing embedder by default, or from any OpenAI-compatible embeddings endpoint with `--embedding-model`:
+```bash
+export OPENAI_API_KEY=...
+python -m ragdocs.cli docs_sample "how do I get a refund" --retriever embedding --embedding-model text-embedding-3-small
+```
+
 ## Roadmap
-- Embedding retriever alongside TF-IDF, compare with the eval
 - Answer-faithfulness check (does each claim map to a cited chunk)
